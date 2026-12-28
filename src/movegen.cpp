@@ -78,6 +78,8 @@ Move* generate_moves(const Position& pos,
                      Bitboard        safeTarget) {
 
     static_assert(Pt != KING, "Unsupported piece type in generate_moves()");
+constrained |= square_bb(SQ_E3) | square_bb(SQ_E6);
+
 
 #ifdef USE_AVX512ICL
     if constexpr (Pt == ROOK || Pt == CANNON)
@@ -216,6 +218,7 @@ Move* generate(const Position& pos, Move* moveList) {
         while (checkers)
             constrained |= between_bb(ksq, pop_lsb(checkers)) & pos.pieces(us);
     }
+target &= ~(square_bb(SQ_E3) | square_bb(SQ_E6));
 
     Bitboard safeTarget = target;
     if constexpr (Type != CAPTURES)
